@@ -37,10 +37,11 @@ jobs:
         run: |
           FILE="$PROJECT_DIR/app/build.gradle.kts"
           sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$FILE"
-      - name: Fix Java Kotlin Version
-        run: |
-          FILE="$PROJECT_DIR/app/build.gradle.kts"
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' "$FILE"
+          sed -i 's/jvmTarget = "1.8"/jvmTarget = "17"/g' "$FILE"
+      
+        
+          
+          
           
       - name: Build APK
         run: gradle -p "$PROJECT_DIR" --no-daemon :app:assembleDebug
